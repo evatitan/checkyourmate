@@ -1,0 +1,12 @@
+node_modules/
+build/
+.plasmo/
+dist/
+.env*
+.DS_Store
+*.log
+coverage/
+test-results/
+playwright-report/
+.vscode/
+.idea/

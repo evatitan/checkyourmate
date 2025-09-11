@@ -1,0 +1,77 @@
+{
+  "name": "check-your-mate",
+  "displayName": "CheckYourMate - Relationship-First Chess Time Management",
+  "version": "0.1.0",
+  "description": "A gentle, humorous extension to help chess players (and their partners) manage chess.com time together. Built by someone who understands the struggle.",
+  "author": "huahuita",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev": "plasmo dev",
+    "dev:firefox": "plasmo dev --target=firefox-mv2",
+    "build": "plasmo build",
+    "build:chrome": "plasmo build --target=chrome-mv3",
+    "build:firefox": "plasmo build --target=firefox-mv2",
+    "build:all": "npm run build:chrome && npm run build:firefox",
+    "package": "plasmo package",
+    "package:all": "npm run package:chrome && npm run package:firefox",
+    "package:chrome": "plasmo package --target=chrome-mv3",
+    "package:firefox": "plasmo package --target=firefox-mv2",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "test:e2e": "playwright test",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/ --ext .ts,.tsx --fix",
+    "lint:check": "eslint src/ --ext .ts,.tsx",
+    "format": "prettier --write src/",
+    "format:check": "prettier --check src/",
+    "prepare": "husky install",
+    "clean": "rm -rf build/ .plasmo/"
+  },
+  "dependencies": {
+    "plasmo": "0.90.5",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "tailwindcss": "^4.1.12",
+    "webextension-polyfill": "^0.12.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "4.1.1",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/chrome": "0.0.258",
+    "@types/node": "20.11.5",
+    "@types/react": "18.2.48",
+    "@types/react-dom": "18.2.18",
+    "@types/webextension-polyfill": "^0.12.3",
+    "@typescript-eslint/eslint-plugin": "^8.41.0",
+    "@typescript-eslint/parser": "^8.41.0",
+    "eslint": "^9.34.0",
+    "husky": "^9.1.7",
+    "jsdom": "^26.1.0",
+    "lint-staged": "^16.1.5",
+    "playwright": "^1.55.0",
+    "prettier": "3.2.4",
+    "typescript": "5.3.3",
+    "vitest": "^3.2.4"
+  },
+  "manifest": {
+    "host_permissions": [
+      "https://chess.com/*",
+      "https://www.chess.com/*",
+      "https://discord.com/*",
+      "https://discordapp.com/*", 
+      "https://hooks.slack.com/*",
+      "https://api.telegram.org/*",
+      "https://*/*"
+    ],
+    "permissions": [
+      "storage",
+      "tabs",
+      "activeTab",
+      "alarms"
+    ]
+  }
+}
